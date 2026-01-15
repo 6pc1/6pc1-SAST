@@ -1,0 +1,20 @@
+CWE编号,QL规则文件名,漏洞类型,安全严重度,规则用法说明,漏洞危害描述
+CWE-074,JndiInjection.ql,JNDI注入,9.8,检测用户输入用于JNDI lookup的名称参数。@kind=path-problem，精度high。,可导致远程代码执行(RCE)，如Log4Shell漏洞CVE-2021-44228，攻击者可完全控制服务器。
+CWE-502,UnsafeDeserialization.ql,不安全反序列化,9.8,检测反序列化用户控制的数据。@kind=path-problem，精度high。,可导致远程代码执行(RCE)，攻击者可通过构造恶意序列化数据执行任意命令。
+CWE-078,ExecTainted.ql,命令注入,9.8,检测用户输入流入命令行执行参数。@kind=path-problem，精度high。,可导致远程代码执行(RCE)，攻击者可在服务器上执行任意系统命令。
+CWE-090,LdapInjection.ql,LDAP注入,9.8,检测用户输入流入LDAP查询。@kind=path-problem，精度high。,可绕过认证、泄露敏感信息或修改LDAP目录数据。
+CWE-643,XPathInjection.ql,XPath注入,9.8,检测用户输入用于构建XPath表达式。@kind=path-problem，精度high。,可绕过认证或泄露XML文档中的敏感数据。
+CWE-094,SpelInjection.ql,Spring表达式注入,9.3,检测用户输入用于Spring Expression Language表达式执行。@kind=path-problem，精度high。,可导致远程代码执行(RCE)，常见于Spring框架应用。
+CWE-094,GroovyInjection.ql,Groovy脚本注入,9.3,检测用户输入用于Groovy脚本执行。@kind=path-problem，精度high。,可导致远程代码执行(RCE)，攻击者可执行任意Groovy代码。
+、CWE-094,TemplateInjection.ql,服务端模板注入(SSTI),9.3,检测用户输入用于模板引擎(Freemarker/Velocity/Thymeleaf等)。@kind=path-problem，精度high。,可导致远程代码执行(RCE)，攻击者可通过模板语法执行任意代码。
+CWE-094,InsecureBeanValidation.ql,Bean验证注入,9.3,检测用户输入用于自定义约束错误消息。@kind=path-problem，精度high。,用户输入被解析为Java EL表达式可导致RCE。
+CWE-611,XXE.ql,XML外部实体注入,9.1,检测解析用户提供的XML时未禁用外部实体扩展。@kind=path-problem，精度high。,可读取服务器任意文件、执行SSRF攻击、或导致拒绝服务(DoS)。
+CWE-918,RequestForgery.ql,服务端请求伪造(SSRF),9.1,检测用户输入用于构建服务端HTTP请求URL。@kind=path-problem，精度high。,可访问内网资源、云元数据服务，可能导致敏感信息泄露或内网渗透。
+CWE-089,SqlTainted.ql,SQL注入,8.8,检测用户输入流入SQL查询。@kind=path-problem，精度high。,可读取、修改、删除数据库数据，绕过认证，严重时可执行系统命令。
+CWE-352,CsrfUnprotectedRequestType.ql,跨站请求伪造(CSRF),8.8,检测状态修改操作使用GET等不受CSRF保护的请求类型。@kind=path-problem，精度medium。,攻击者可诱导用户在已认证状态下执行非预期操作。
+CWE-807,ConditionalBypass.ql,认证条件绕过,7.8,检测用户输入控制条件判断可能绕过敏感方法。@kind=path-problem，精度medium。,可绕过认证或授权检查。
+CWE-807,TaintedPermissionsCheck.ql,权限检查污染,7.8,检测用户输入用于权限检查参数。@kind=path-problem，精度high。,可导致不当授权或权限提升。
+CWE-022,TaintedPath.ql,路径遍历,7.5,检测用户输入用于构建文件路径。@kind=path-problem，精度high。,可读取服务器任意文件，泄露配置文件、源码等敏感信息。
+CWE-552,UrlForward.ql,URL转发漏洞,7.5,检测基于用户输入的URL转发。@kind=path-problem，精度high。,可访问受限资源或泄露服务器内部文件。
+CWE-079,XSS.ql,跨站脚本(XSS),6.1,检测用户输入直接写入网页响应。@kind=path-problem，精度high。,可窃取用户Cookie、会话令牌，进行钓鱼或恶意操作。
+CWE-601,UrlRedirect.ql,URL重定向,6.1,检测基于用户输入的URL重定向。@kind=path-problem，精度high。,可用于钓鱼攻击，诱导用户访问恶意网站。

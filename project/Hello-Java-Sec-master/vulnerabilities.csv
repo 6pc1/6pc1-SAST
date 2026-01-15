@@ -1,0 +1,28 @@
+漏洞类型,漏洞位置,行号,描述
+SQL注入,com/best/hello/controller/SQLI.java,56,jdbcVul方法中使用Statement直接拼接用户输入的id参数到SQL查询语句
+SQL注入,com/best/hello/controller/SQLI.java,130,preSafe方法中虽然使用PreparedStatement但SQL语句仍通过字符串拼接构造，存在注入风险
+SQL注入,com/best/hello/controller/SQLI.java,212,queryById方法中使用MyBatis的${}语法直接拼接id参数，存在SQL注入
+SQL注入,com/best/hello/controller/SQLI.java,231,orderBy方法中使用MyBatis的${}语法拼接order by字段，存在SQL注入
+命令注入,com/best/hello/controller/RCE.java,37,ProcessBuilder方法中用户输入的filepath参数直接拼接到命令字符串中
+命令注入,com/best/hello/controller/RCE.java,77,Runtime.exec方法直接执行用户输入的cmd参数
+命令注入,com/best/hello/controller/RCE.java,117,GroovyShell.evaluate方法直接执行用户输入的cmd参数
+命令注入,com/best/hello/controller/RCE.java,138,ScriptEngine.eval方法加载并执行远程JS脚本，url参数来自用户输入
+反序列化,com/best/hello/controller/Deserialize.java,96,readObject方法中ObjectInputStream.readObject反序列化用户输入的base64数据，未进行白名单验证
+反序列化,com/best/hello/controller/Deserialize.java,147,RMI Registry反序列化漏洞，LocateRegistry.createRegistry可能被利用进行反序列化攻击
+XSS,com/best/hello/controller/XSS.java,30,reflect方法直接返回用户输入的content参数，未进行HTML编码
+SSRF,com/best/hello/controller/SSRF.java,21,URLConnection方法中用户输入的url参数未进行协议和内网地址验证，可导致SSRF攻击
+XXE,com/best/hello/controller/XXE/XXE.java,44,XMLReader解析XML时未禁用外部实体，可导致XXE攻击
+XXE,com/best/hello/controller/XXE/XXE.java,79,SAXReader解析XML时未禁用外部实体
+XXE,com/best/hello/controller/XXE/XXE.java,95,SAXBuilder解析XML时未禁用外部实体
+XXE,com/best/hello/controller/XXE/XXE.java,117,DocumentBuilder解析XML时未禁用外部实体
+XXE,com/best/hello/controller/XXE/XXE.java,152,Unmarshaller解析XML时未禁用外部实体
+Fastjson反序列化,com/best/hello/controller/FastjsonVul.java,30,JSON.parseObject方法解析用户输入的JSON数据，在低版本Fastjson中存在反序列化漏洞
+Jackson反序列化,com/best/hello/controller/JacksonVul.java,21,ObjectMapper.readValue方法在启用defaultTyping时存在反序列化漏洞
+XStream反序列化,com/best/hello/controller/XStreamVul.java,37,XStream.fromXML方法解析XML时未设置安全配置，存在反序列化漏洞
+SSTI,com/best/hello/controller/SSTI.java,28,thymeleaf方法中用户输入的lang参数直接拼接到模板路径，可能导致模板注入
+SSTI,com/best/hello/controller/SSTI.java,36,getDocument方法中用户输入的document参数可能被用于模板解析，存在SSTI风险
+SpEL注入,com/best/hello/controller/SpEL.java,37,spelVul方法中使用StandardEvaluationContext解析用户输入的SpEL表达式，可执行任意代码
+不安全重定向,com/best/hello/controller/Redirect.java,18,vul方法中用户输入的url参数直接用于重定向，未进行白名单验证
+目录遍历,com/best/hello/controller/Traversal.java,27,download方法中用户输入的filename参数未进行路径遍历检查，可读取任意文件
+文件上传,com/best/hello/controller/Upload.java,40,uploadVul方法中上传文件时未对文件类型和内容进行验证，可上传任意文件
+

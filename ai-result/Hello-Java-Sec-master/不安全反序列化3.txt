@@ -1,0 +1,30 @@
+漏洞类型:java/unsafe-deserialization
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content : String
+污点代码片段:     public String safe(@RequestBody String content) {
+完整代码: @RequestMapping("/safe")
+public String safe(@RequestBody String content) {
+    XStream xs = new XStream();
+    // 修复：1.4.10后可用，启用默认安全配置
+    XStream.setupDefaultSecurity(xs);
+    xs.fromXML(content);
+    return "XStream Safe";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content
+污点代码片段:         xs.fromXML(content);
+完整代码: @RequestMapping("/safe")
+public String safe(@RequestBody String content) {
+    XStream xs = new XStream();
+    // 修复：1.4.10后可用，启用默认安全配置
+    XStream.setupDefaultSecurity(xs);
+    xs.fromXML(content);
+    return "XStream Safe";
+}
+
+

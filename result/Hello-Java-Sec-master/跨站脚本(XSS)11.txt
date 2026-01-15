@@ -1,0 +1,36 @@
+漏洞类型:java/xss
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+代码行数: 28
+代码片段: String content)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content
+代码行: 30
+代码片段:         return content;
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+代码行数: 28
+代码片段:     public static String reflect(String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content
+代码行数: 30
+代码片段:         return content;
+
+
+

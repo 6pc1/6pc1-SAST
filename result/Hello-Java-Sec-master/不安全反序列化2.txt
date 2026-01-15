@@ -1,0 +1,36 @@
+漏洞类型:java/unsafe-deserialization
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content : String
+代码行数: 35
+代码片段: @RequestBody String content)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content
+代码行: 37
+代码片段:         xs.fromXML(content);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content : String
+代码行数: 35
+代码片段:     public String vul(@RequestBody String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content
+代码行数: 37
+代码片段:         xs.fromXML(content);
+
+
+

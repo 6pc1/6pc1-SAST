@@ -1,0 +1,42 @@
+漏洞类型:java/xss
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/GetIP.java
+传播参数: getHeader(...) : String
+污点代码片段:         String ip3 = request.getHeader("X-Forwarded-For");
+完整代码: // 获取真实ip
+@RequestMapping("/realIp")
+public static String ip(HttpServletRequest request) {
+    String ip1 = request.getRemoteAddr();
+    String ip2 = request.getHeader("X-Real-IP");
+    String ip3 = request.getHeader("X-Forwarded-For");
+    if (ip1 != null) {
+        return ip1;
+    } else if (ip2 != null) {
+        return ip2;
+    } else {
+        return ip3;
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/GetIP.java
+传播参数: ip3
+污点代码片段:             return ip3;
+完整代码: // 获取真实ip
+@RequestMapping("/realIp")
+public static String ip(HttpServletRequest request) {
+    String ip1 = request.getRemoteAddr();
+    String ip2 = request.getHeader("X-Real-IP");
+    String ip3 = request.getHeader("X-Forwarded-For");
+    if (ip1 != null) {
+        return ip1;
+    } else if (ip2 != null) {
+        return ip2;
+    } else {
+        return ip3;
+    }
+}
+
+

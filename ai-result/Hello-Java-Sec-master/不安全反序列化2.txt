@@ -1,0 +1,62 @@
+漏洞类型:java/unsafe-deserialization
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content : String
+污点代码片段:     public String vul(@RequestBody String content) {
+完整代码: /**
+ * @poc 存在多个poc
+ * <sorted-set>
+ *     <dynamic-proxy>
+ *         <interface>java.lang.Comparable</interface>
+ *         <handler class="java.beans.EventHandler">
+ *             <target class="java.lang.ProcessBuilder">
+ *                 <command>
+ *                     <string>open</string>
+ *                     <string>-a</string>
+ *                     <string>Calculator</string>
+ *                 </command>
+ *             </target>
+ *             <action>start</action>
+ *         </handler>
+ *     </dynamic-proxy>
+ * </sorted-set>
+ */
+@RequestMapping("/vul")
+public String vul(@RequestBody String content) {
+    XStream xs = new XStream();
+    xs.fromXML(content);
+    return "XStream Vul";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XStreamVul.java
+传播参数: content
+污点代码片段:         xs.fromXML(content);
+完整代码: /**
+ * @poc 存在多个poc
+ * <sorted-set>
+ *     <dynamic-proxy>
+ *         <interface>java.lang.Comparable</interface>
+ *         <handler class="java.beans.EventHandler">
+ *             <target class="java.lang.ProcessBuilder">
+ *                 <command>
+ *                     <string>open</string>
+ *                     <string>-a</string>
+ *                     <string>Calculator</string>
+ *                 </command>
+ *             </target>
+ *             <action>start</action>
+ *         </handler>
+ *     </dynamic-proxy>
+ * </sorted-set>
+ */
+@RequestMapping("/vul")
+public String vul(@RequestBody String content) {
+    XStream xs = new XStream();
+    xs.fromXML(content);
+    return "XStream Vul";
+}
+
+

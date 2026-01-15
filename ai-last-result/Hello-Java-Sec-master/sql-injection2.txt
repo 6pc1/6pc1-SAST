@@ -1,0 +1,77 @@
+基于你提供的数据流和代码片段，**存在真实的安全漏洞**。
+
+### 详细判断结论
+
+这是一个典型的 **Java SQL 注入漏洞**。
+
+尽管代码中使用了 `PreparedStatement`（预编译语句），但由于开发者的用法错误（使用了字符串拼接而非参数化查询），导致预编译的防护机制完全失效，攻击者依然可以通过构造恶意的 `id` 参数来执行任意 SQL 语句。
+
+---
+
+### 漏洞理由分析
+
+**1. 错误的 SQL 构造方式（直接拼接）**
+代码中最关键的一行是：
+```java
+String sql = "select * from users where id = " + id;
+```
+这里直接将用户传入的 `id` 参数拼接到了 SQL 语句字符串中。此时，SQL 语句的结构已经完全取决于用户的输入。`PreparedStatement` 的安全性在于将“SQL 逻辑”与“数据”分离，而在这里，用户输入的 `id` 已经成为了 SQL 逻辑的一部分。
+
+**2. 预编译机制失效**
+代码虽然调用了：
+```java
+PreparedStatement st = conn.prepareStatement(sql);
+```
+但传入的 `sql` 已经是一个被“污染”的完整字符串（例如 `select * from users where id = 1 or 1=1`）。
+`PreparedStatement` 会将这个拼接好的字符串直接发送给数据库进行编译。它无法区分哪些是原本的 SQL 关键字，哪些是用户传入的数据，因此无法对用户输入进行转义或安全处理。
+
+**3. 缺少占位符与参数绑定**
+安全的 `PreparedStatement` 用法应该是：
+```java
+String sql = "select * from users where id = ?"; // 使用 ? 占位符
+PreparedStatement st = conn.prepareStatement(sql);
+st.setString(1, id); // 将参数绑定到占位符，进行转义
+```
+而在你的代码中，既没有 `?` 占位符，也没有调用 `setString` 或 `setInt` 等方法。
+
+### 漏洞验证（POOC）
+
+根据代码中的 POC 示例：
+**请求：** `http://127.0.0.1:8888/SQLI/jdbc/vul/pre?id=2%20and%201=1`
+
+**执行流程：**
+1.  服务器获取参数 `id = "2 and 1=1"`。
+2.  代码进行字符串拼接，生成的 `sql` 变量为：
+    ```sql
+    select * from users where id = 2 and 1=1
+    ```
+3.  `PreparedStatement` 编译并执行上述语句。
+4.  由于 `1=1` 恒成立，数据库会返回 `users` 表中的所有记录，而不仅仅是 `id=2` 的记录。这证实了注入漏洞的存在。
+
+### 修复建议
+
+必须将字符串拼接改为使用占位符（`?`）和参数绑定。
+
+**修复后的代码示例：**
+```java
+@RequestMapping("/jdbc/vul/pre")
+public String preSafe(String id) {
+    StringBuilder result = new StringBuilder();
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection conn = DriverManager.getConnection(db_url, db_user, db_pass);
+        // 修复点1: SQL语句中使用 ? 作为占位符，而不是拼接
+        String sql = "select * from users where id = ?";
+        PreparedStatement st = conn.prepareStatement(sql);
+        // 修复点2: 使用 setString 方法将传入的 id 填入占位符
+        st.setString(1, id); 
+        
+        System.out.println("[Safe] 执行SQL语句：" + st);
+        ResultSet rs = st.executeQuery();
+        // ... 后续处理代码不变
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return result.toString();
+}
+```

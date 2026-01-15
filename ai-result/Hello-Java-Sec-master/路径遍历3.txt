@@ -1,0 +1,424 @@
+漏洞类型:java/path-injection
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+污点代码片段:     public String singleFileUploadSafe(@RequestParam("file") MultipartFile file,
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: getOriginalFilename(...) : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: ... + ... : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: get(...) : Path
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+污点代码片段:                 Files.write(path, bytes);
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: getOriginalFilename(...) : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: ... + ... : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: get(...) : Path
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+污点代码片段:                 Files.write(path, bytes);
+完整代码: /**
+ * @safe 白名单后缀名处理
+ * @poc http://127.0.0.1:8888/UPLOAD/safe
+ */
+@PostMapping("/uploadSafe")
+public String singleFileUploadSafe(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        String fileName = file.getOriginalFilename();
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        // 获取文件后缀名，并且索引到最后一个，避免使用.jpg.jsp来绕过
+        String Suffix = fileName.substring(fileName.lastIndexOf("."));
+        String[] SuffixSafe = { ".jpg", ".png", ".jpeg", ".gif", ".bmp", ".ico" };
+        boolean flag = false;
+        // 如果满足后缀名单，返回true
+        for (String s : SuffixSafe) {
+            if (Suffix.toLowerCase().equals(s)) {
+                flag = true;
+                break;
+            }
+        }
+        System.out.println("[*] 尝试上传文件：" + fileName);
+        if (!flag) {
+            redirectAttributes.addFlashAttribute("message", "只允许上传图片，[.jpg, .png, .jpeg, .gif, .bmp, .ico]");
+        } else {
+            Files.write(path, bytes);
+            redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+        }
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+

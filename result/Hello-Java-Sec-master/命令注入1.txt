@@ -1,0 +1,50 @@
+漏洞类型:java/command-line-injection
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: filepath : String
+代码行数: 35
+代码片段: String filepath)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmdList
+代码行: 42
+代码片段:         ProcessBuilder pb = new ProcessBuilder(cmdList);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: filepath : String
+代码行数: 35
+代码片段:     public static String cmd(String filepath) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: ... + ... : String
+代码行数: 37
+代码片段:         String[] cmdList = {"sh", "-c", "ls -l " + filepath};
+
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: {...} : String[] [[]] : String
+代码行数: 37
+代码片段:         String[] cmdList = {"sh", "-c", "ls -l " + filepath};
+
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmdList
+代码行数: 42
+代码片段:         ProcessBuilder pb = new ProcessBuilder(cmdList);
+
+
+

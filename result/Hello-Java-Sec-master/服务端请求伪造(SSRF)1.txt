@@ -1,0 +1,64 @@
+漏洞类型:java/ssrf
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+代码行数: 43
+代码片段: String url)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: u
+代码行: 16
+代码片段:             HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+代码行数: 43
+代码片段:     public String HTTPURLConnection(String url) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+代码行数: 49
+代码片段:             return Http.HTTPURLConnection(url);
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: url : String
+代码行数: 13
+代码片段:     public static String HTTPURLConnection(String url) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: url : String
+代码行数: 15
+代码片段:             URL u = new URL(url);
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new URL(...) : URL
+代码行数: 15
+代码片段:             URL u = new URL(url);
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: u
+代码行数: 16
+代码片段:             HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+
+
+

@@ -1,0 +1,38 @@
+漏洞类型:java/xss
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/Redirect.java
+传播参数: url : String
+污点代码片段:     public String safe(String url) {
+完整代码: /**
+ * @safe 白名单模式
+ */
+@GetMapping("/safe")
+@ResponseBody
+public String safe(String url) {
+    if (Security.isWhite(url)) {
+        return "安全域名：" + url;
+    } else {
+        return "非法重定向域名！！";
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Redirect.java
+传播参数: ... + ...
+污点代码片段:             return "安全域名：" + url;
+完整代码: /**
+ * @safe 白名单模式
+ */
+@GetMapping("/safe")
+@ResponseBody
+public String safe(String url) {
+    if (Security.isWhite(url)) {
+        return "安全域名：" + url;
+    } else {
+        return "非法重定向域名！！";
+    }
+}
+
+

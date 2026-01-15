@@ -1,0 +1,94 @@
+漏洞类型:java/xxe
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+污点代码片段:     public String Unmarshaller(@RequestBody String content) {
+完整代码: /**
+ * @vul Unmarshaller
+ * @poc http://127.0.0.1:8888/XXE/unmarshaller (POST)
+ * payload <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE student[<!ENTITY out SYSTEM "file:///etc/passwd">]><student><name>&out;</name></student>
+ */
+@RequestMapping(value = "/unmarshaller")
+public String Unmarshaller(@RequestBody String content) {
+    try {
+        JAXBContext context = JAXBContext.newInstance(Student.class);
+        Unmarshaller unmarshaller = context.createUnmarshaller();
+        XMLInputFactory xif = XMLInputFactory.newFactory();
+        // fixed: 禁用外部实体
+        // xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        // xif.setProperty(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+        // 默认情况下在1.8版本上不能加载外部dtd文件，需要更改设置。
+        // xif.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, true);
+        // xif.setProperty(XMLInputFactory.SUPPORT_DTD, true);
+        XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+        Object o = unmarshaller.unmarshal(xsr);
+        return o.toString();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    return "出错了！";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+污点代码片段:             XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+完整代码: /**
+ * @vul Unmarshaller
+ * @poc http://127.0.0.1:8888/XXE/unmarshaller (POST)
+ * payload <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE student[<!ENTITY out SYSTEM "file:///etc/passwd">]><student><name>&out;</name></student>
+ */
+@RequestMapping(value = "/unmarshaller")
+public String Unmarshaller(@RequestBody String content) {
+    try {
+        JAXBContext context = JAXBContext.newInstance(Student.class);
+        Unmarshaller unmarshaller = context.createUnmarshaller();
+        XMLInputFactory xif = XMLInputFactory.newFactory();
+        // fixed: 禁用外部实体
+        // xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        // xif.setProperty(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+        // 默认情况下在1.8版本上不能加载外部dtd文件，需要更改设置。
+        // xif.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, true);
+        // xif.setProperty(XMLInputFactory.SUPPORT_DTD, true);
+        XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+        Object o = unmarshaller.unmarshal(xsr);
+        return o.toString();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    return "出错了！";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...)
+污点代码片段:             XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+完整代码: /**
+ * @vul Unmarshaller
+ * @poc http://127.0.0.1:8888/XXE/unmarshaller (POST)
+ * payload <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE student[<!ENTITY out SYSTEM "file:///etc/passwd">]><student><name>&out;</name></student>
+ */
+@RequestMapping(value = "/unmarshaller")
+public String Unmarshaller(@RequestBody String content) {
+    try {
+        JAXBContext context = JAXBContext.newInstance(Student.class);
+        Unmarshaller unmarshaller = context.createUnmarshaller();
+        XMLInputFactory xif = XMLInputFactory.newFactory();
+        // fixed: 禁用外部实体
+        // xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        // xif.setProperty(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+        // 默认情况下在1.8版本上不能加载外部dtd文件，需要更改设置。
+        // xif.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, true);
+        // xif.setProperty(XMLInputFactory.SUPPORT_DTD, true);
+        XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+        Object o = unmarshaller.unmarshal(xsr);
+        return o.toString();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    return "出错了！";
+}
+
+

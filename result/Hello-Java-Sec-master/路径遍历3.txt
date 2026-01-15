@@ -1,0 +1,92 @@
+漏洞类型:java/path-injection
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+代码行数: 62
+代码片段: @RequestParam("file") MultipartFile file,
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+代码行: 95
+代码片段:                 Files.write(path, bytes);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+代码行数: 62
+代码片段:     public String singleFileUploadSafe(@RequestParam("file") MultipartFile file,
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: getOriginalFilename(...) : String
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: ... + ... : String
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: get(...) : Path
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+代码行数: 95
+代码片段:                 Files.write(path, bytes);
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: getOriginalFilename(...) : String
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: ... + ... : String
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: get(...) : Path
+代码行数: 73
+代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+代码行数: 95
+代码片段:                 Files.write(path, bytes);
+
+
+

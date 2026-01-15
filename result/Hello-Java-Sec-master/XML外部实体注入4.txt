@@ -1,0 +1,64 @@
+漏洞类型:java/xxe
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 109
+代码片段: @RequestBody String content)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: is
+代码行: 117
+代码片段:             Document document = builder.parse(is);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 109
+代码片段:     public String DocumentBuilder(@RequestBody String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 115
+代码片段:             StringReader sr = new StringReader(content);
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...) : StringReader
+代码行数: 115
+代码片段:             StringReader sr = new StringReader(content);
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: sr : StringReader
+代码行数: 116
+代码片段:             InputSource is = new InputSource(sr);
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new InputSource(...) : InputSource
+代码行数: 116
+代码片段:             InputSource is = new InputSource(sr);
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: is
+代码行数: 117
+代码片段:             Document document = builder.parse(is);
+
+
+

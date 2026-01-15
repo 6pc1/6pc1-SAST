@@ -1,0 +1,69 @@
+**结论：存在真实的安全漏洞。**
+
+根据提供的数据流和代码分析，该漏洞确实存在，且属于典型的 **Path Traversal（路径遍历）** 或 **Path Injection（路径注入）** 漏洞，通常也被称为 **任意文件写入漏洞**。
+
+以下是详细的判断理由和分析过程：
+
+### 1. 污点分析
+
+根据数据流追踪，攻击者控制的数据从源头流向了危险的函数，且中间没有任何有效的清洗或校验。
+
+*   **Source (污点源头)**:
+    *   代码片段：`@RequestParam("file") MultipartFile file`
+    *   分析：`file` 对象来源于用户上传的 HTTP 请求。攻击者可以完全控制上传文件的文件名。
+*   **Propagator (污点传播)**:
+    *   代码片段：`file.getOriginalFilename()`
+    *   分析：程序直接获取了用户传入的文件名，且没有对其进行过滤。
+    *   代码片段：`UPLOADED_FOLDER + file.getOriginalFilename()`
+    *   分析：将受污染的文件名直接拼接到基础目录路径上。
+    *   代码片段：`Paths.get(...)`
+    *   分析：Java 的 `Paths.get()` 方法会解析路径字符串。如果字符串中包含 `../`（路径穿越符），`Paths.get` 会将其解析为上级目录。
+*   **Sink (污点汇点)**:
+    *   代码片段：`Files.write(path, bytes);`
+    *   分析：程序最终将文件内容写入到了由受污染的路径 `path` 指向的位置。这会导致文件被写入到服务器磁盘的任意位置（受限于应用程序运行权限）。
+
+### 2. 漏洞代码细节
+
+问题出在以下这一行代码：
+
+```java
+Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+```
+
+**缺陷点：**
+1.  **直接拼接**：代码直接将常量 `UPLOADED_FOLDER` 和用户输入的 `file.getOriginalFilename()` 进行字符串拼接。
+2.  **缺乏校验**：
+    *   没有检查 `getOriginalFilename()` 中是否包含路径遍历字符（如 `../` 或 `..\`）。
+    *   没有检查文件名是否为绝对路径（如 `/etc/passwd` 或 `C:/windows/win.ini`，尽管上传场景下较少见，但也应防御）。
+    *   没有对最终生成的 `path` 进行规范化验证（即没有判断 `path` 是否仍然在 `UPLOADED_FOLDER` 目录下）。
+
+### 3. 攻击场景复现 (POC)
+
+假设 `UPLOADED_FOLDER` 的值为 `/var/www/uploads/`。
+
+**正常请求：**
+*   用户上传文件名：`test.jpg`
+*   拼接路径：`/var/www/uploads/test.jpg`
+*   结果：文件正常保存在上传目录。
+
+**恶意请求（利用路径遍历）：**
+*   攻击者构造文件名为：`../../webapp/shell.jsp`
+*   拼接路径：`/var/www/uploads/../../webapp/shell.jsp`
+*   Java 解析路径后，实际路径为：`/var/www/webapp/shell.jsp`
+
+**后果：**
+1.  **任意文件写入**：攻击者可以将恶意文件（如 JSP Webshell、HTML 钓鱼页面）写入到网站的 Web 根目录或其他可执行目录。
+2.  **覆盖系统文件**：如果应用程序权限较高，攻击者可能覆盖系统关键配置文件或启动脚本，导致服务器被完全控制。
+3.  **拒绝服务**：通过写入大量垃圾文件或覆盖关键库文件导致服务崩溃。
+
+### 4. 判定总结
+
+该漏洞符合 `java/path-injection` 的特征：
+1.  **输入不可信**：文件名来自用户请求。
+2.  **数据直接流动**：文件名直接用于构造文件系统路径。
+3.  **危险操作**：使用该路径进行文件写入操作（`Files.write`）。
+
+**修复建议（参考）：**
+1.  使用 `File.getOriginalFilename()` 获取文件名后，提取文件名部分（去除路径信息）。
+2.  对文件名进行白名单校验（只允许字母、数字、下划线等）。
+3.  对最终的 `path` 调用 `normalize()`，并检查其 `startsWith(UPLOADED_FOLDER)`，确保写入位置未越界。

@@ -1,0 +1,46 @@
+漏洞类型:java/unsafe-deserialization
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/FastjsonVul.java
+传播参数: content : String
+污点代码片段:     public String vul(@RequestBody String content) {
+完整代码: /**
+ * 触发条件：Fastjson版本小于等于1.2.24、Java版本小于8u121(?)
+ * @poc {"@type":"java.net.Inet4Address","val":"a.8d5tv8.dnslog.cn"}
+ */
+@RequestMapping(value = "/vul", method = { RequestMethod.POST })
+public String vul(@RequestBody String content) {
+    try {
+        // 转换成object
+        JSONObject jsonToObject = JSON.parseObject(content);
+        System.out.println(jsonToObject);
+        // 获取ob中name字段;
+        return jsonToObject.get("name").toString();
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/FastjsonVul.java
+传播参数: content
+污点代码片段:             JSONObject jsonToObject = JSON.parseObject(content);
+完整代码: /**
+ * 触发条件：Fastjson版本小于等于1.2.24、Java版本小于8u121(?)
+ * @poc {"@type":"java.net.Inet4Address","val":"a.8d5tv8.dnslog.cn"}
+ */
+@RequestMapping(value = "/vul", method = { RequestMethod.POST })
+public String vul(@RequestBody String content) {
+    try {
+        // 转换成object
+        JSONObject jsonToObject = JSON.parseObject(content);
+        System.out.println(jsonToObject);
+        // 获取ob中name字段;
+        return jsonToObject.get("name").toString();
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+

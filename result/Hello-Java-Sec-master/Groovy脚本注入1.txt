@@ -1,0 +1,36 @@
+漏洞类型:java/groovy-injection
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd : String
+代码行数: 115
+代码片段: String cmd)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd
+代码行: 117
+代码片段:         shell.evaluate(cmd);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd : String
+代码行数: 115
+代码片段:     public void groovy(String cmd) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd
+代码行数: 117
+代码片段:         shell.evaluate(cmd);
+
+
+

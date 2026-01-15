@@ -1,0 +1,50 @@
+漏洞类型:java/xxe
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 91
+代码片段: @RequestBody String content)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new InputSource(...)
+代码行: 95
+代码片段:             saxbuilder.build(new InputSource(new StringReader(content)));
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 91
+代码片段:     public String SAXBuilder(@RequestBody String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 95
+代码片段:             saxbuilder.build(new InputSource(new StringReader(content)));
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...) : StringReader
+代码行数: 95
+代码片段:             saxbuilder.build(new InputSource(new StringReader(content)));
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new InputSource(...)
+代码行数: 95
+代码片段:             saxbuilder.build(new InputSource(new StringReader(content)));
+
+
+

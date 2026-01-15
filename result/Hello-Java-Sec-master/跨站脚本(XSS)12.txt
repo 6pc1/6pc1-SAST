@@ -1,0 +1,141 @@
+漏洞类型:java/xss
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+代码行数: 47
+代码片段: String content)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: filterXss(...)
+代码行: 48
+代码片段:         return Security.filterXss(content);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+代码行数: 47
+代码片段:     public static String safe2(String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+代码行数: 48
+代码片段:         return Security.filterXss(content);
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 63
+代码片段:     public static String filterXss(String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 64
+代码片段:         content = StringUtils.replace(content, "&", "&amp;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+代码行数: 64
+代码片段:         content = StringUtils.replace(content, "&", "&amp;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 65
+代码片段:         content = StringUtils.replace(content, "<", "&lt;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+代码行数: 65
+代码片段:         content = StringUtils.replace(content, "<", "&lt;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 66
+代码片段:         content = StringUtils.replace(content, ">", "&gt;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+代码行数: 66
+代码片段:         content = StringUtils.replace(content, ">", "&gt;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 67
+代码片段:         content = StringUtils.replace(content, "\"", "&quot;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+代码行数: 67
+代码片段:         content = StringUtils.replace(content, "\"", "&quot;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 68
+代码片段:         content = StringUtils.replace(content, "'", "&#x27;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+代码行数: 68
+代码片段:         content = StringUtils.replace(content, "'", "&#x27;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 69
+代码片段:         content = StringUtils.replace(content, "/", "&#x2F;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+代码行数: 69
+代码片段:         content = StringUtils.replace(content, "/", "&#x2F;");
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+代码行数: 70
+代码片段:         return content;
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: filterXss(...)
+代码行数: 48
+代码片段:         return Security.filterXss(content);
+
+
+

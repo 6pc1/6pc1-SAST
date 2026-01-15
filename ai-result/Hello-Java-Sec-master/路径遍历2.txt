@@ -1,0 +1,304 @@
+漏洞类型:java/path-injection
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+污点代码片段:     public String singleFileUpload(@RequestParam("file") MultipartFile file,
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: file : MultipartFile
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: getOriginalFilename(...) : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: ... + ... : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: get(...) : Path
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+污点代码片段:             Files.write(path, bytes);
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: getOriginalFilename(...) : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: ... + ... : String
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: get(...) : Path
+污点代码片段:             Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/Upload.java
+传播参数: path
+污点代码片段:             Files.write(path, bytes);
+完整代码: /**
+ * @vul 上传文件，未做任何处理
+ * @poc http://127.0.0.1:8888/UPLOAD/vul
+ */
+@PostMapping("/uploadVul")
+public String singleFileUpload(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
+    if (file.isEmpty()) {
+        redirectAttributes.addFlashAttribute("message", "请选择要上传的文件");
+        return "redirect:upload";
+    }
+    try {
+        byte[] bytes = file.getBytes();
+        Path dir = Paths.get(UPLOADED_FOLDER);
+        Path path = Paths.get(UPLOADED_FOLDER + file.getOriginalFilename());
+        if (!Files.exists(dir)) {
+            Files.createDirectories(dir);
+        }
+        Files.write(path, bytes);
+        System.out.println("[+] 上传文件成功：" + path);
+        redirectAttributes.addFlashAttribute("message", "上传文件成功：" + path + "");
+    } catch (Exception e) {
+        return e.toString();
+    }
+    return "redirect:upload";
+}
+
+

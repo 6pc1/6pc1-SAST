@@ -1,0 +1,60 @@
+漏洞类型:java/command-line-injection
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd : String
+污点代码片段:     public static String cmd2(String cmd) {
+完整代码: /**
+ * @vul 使用Runtime.getRuntime().exec()执行命令
+ * @poc http://127.0.0.1:8888/RCE/runtime?cmd=id
+ */
+@RequestMapping("/runtime")
+public static String cmd2(String cmd) {
+    StringBuilder sb = new StringBuilder();
+    String line;
+    try {
+        // 执行命令
+        Process proc = Runtime.getRuntime().exec(cmd);
+        System.out.println("[Vul] 执行runtime：" + cmd);
+        InputStream fis = proc.getInputStream();
+        InputStreamReader isr = new InputStreamReader(fis);
+        BufferedReader br = new BufferedReader(isr);
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    return sb.toString();
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd
+污点代码片段:             Process proc = Runtime.getRuntime().exec(cmd);
+完整代码: /**
+ * @vul 使用Runtime.getRuntime().exec()执行命令
+ * @poc http://127.0.0.1:8888/RCE/runtime?cmd=id
+ */
+@RequestMapping("/runtime")
+public static String cmd2(String cmd) {
+    StringBuilder sb = new StringBuilder();
+    String line;
+    try {
+        // 执行命令
+        Process proc = Runtime.getRuntime().exec(cmd);
+        System.out.println("[Vul] 执行runtime：" + cmd);
+        InputStream fis = proc.getInputStream();
+        InputStreamReader isr = new InputStreamReader(fis);
+        BufferedReader br = new BufferedReader(isr);
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    return sb.toString();
+}
+
+

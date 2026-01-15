@@ -1,0 +1,156 @@
+漏洞类型:java/command-line-injection
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: filepath : String
+污点代码片段:     public static String cmd(String filepath) {
+完整代码: /**
+ * @vul 调用ProcessBuilder执行ls命令，接收参数filepath，拼接命令语句
+ * @poc http://127.0.0.1:8888/RCE/ProcessBuilder?filepath=/tmp;whoami
+ */
+@RequestMapping("/ProcessBuilder")
+public static String cmd(String filepath) {
+    // 提供一个命令字典
+    String[] cmdList = { "sh", "-c", "ls -l " + filepath };
+    StringBuilder sb = new StringBuilder();
+    String line;
+    // 利用指定的操作系统程序和参数构造一个进程生成器
+    ProcessBuilder pb = new ProcessBuilder(cmdList);
+    pb.redirectErrorStream(true);
+    // 使用此进程生成器的属性启动一个新进程
+    Process process = null;
+    try {
+        System.out.println("[Vul] 执行ProcessBuilder：" + filepath);
+        process = pb.start();
+        // 取得命令结果的输出流
+        InputStream fis = process.getInputStream();
+        // 用一个读输出流类去读
+        InputStreamReader isr = new InputStreamReader(fis);
+        // 用缓存器读行
+        BufferedReader br = new BufferedReader(isr);
+        //直到读完为止
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    return sb.toString();
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: ... + ... : String
+污点代码片段:         String[] cmdList = {"sh", "-c", "ls -l " + filepath};
+完整代码: /**
+ * @vul 调用ProcessBuilder执行ls命令，接收参数filepath，拼接命令语句
+ * @poc http://127.0.0.1:8888/RCE/ProcessBuilder?filepath=/tmp;whoami
+ */
+@RequestMapping("/ProcessBuilder")
+public static String cmd(String filepath) {
+    // 提供一个命令字典
+    String[] cmdList = { "sh", "-c", "ls -l " + filepath };
+    StringBuilder sb = new StringBuilder();
+    String line;
+    // 利用指定的操作系统程序和参数构造一个进程生成器
+    ProcessBuilder pb = new ProcessBuilder(cmdList);
+    pb.redirectErrorStream(true);
+    // 使用此进程生成器的属性启动一个新进程
+    Process process = null;
+    try {
+        System.out.println("[Vul] 执行ProcessBuilder：" + filepath);
+        process = pb.start();
+        // 取得命令结果的输出流
+        InputStream fis = process.getInputStream();
+        // 用一个读输出流类去读
+        InputStreamReader isr = new InputStreamReader(fis);
+        // 用缓存器读行
+        BufferedReader br = new BufferedReader(isr);
+        //直到读完为止
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    return sb.toString();
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: {...} : String[] [[]] : String
+污点代码片段:         String[] cmdList = {"sh", "-c", "ls -l " + filepath};
+完整代码: /**
+ * @vul 调用ProcessBuilder执行ls命令，接收参数filepath，拼接命令语句
+ * @poc http://127.0.0.1:8888/RCE/ProcessBuilder?filepath=/tmp;whoami
+ */
+@RequestMapping("/ProcessBuilder")
+public static String cmd(String filepath) {
+    // 提供一个命令字典
+    String[] cmdList = { "sh", "-c", "ls -l " + filepath };
+    StringBuilder sb = new StringBuilder();
+    String line;
+    // 利用指定的操作系统程序和参数构造一个进程生成器
+    ProcessBuilder pb = new ProcessBuilder(cmdList);
+    pb.redirectErrorStream(true);
+    // 使用此进程生成器的属性启动一个新进程
+    Process process = null;
+    try {
+        System.out.println("[Vul] 执行ProcessBuilder：" + filepath);
+        process = pb.start();
+        // 取得命令结果的输出流
+        InputStream fis = process.getInputStream();
+        // 用一个读输出流类去读
+        InputStreamReader isr = new InputStreamReader(fis);
+        // 用缓存器读行
+        BufferedReader br = new BufferedReader(isr);
+        //直到读完为止
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    return sb.toString();
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmdList
+污点代码片段:         ProcessBuilder pb = new ProcessBuilder(cmdList);
+完整代码: /**
+ * @vul 调用ProcessBuilder执行ls命令，接收参数filepath，拼接命令语句
+ * @poc http://127.0.0.1:8888/RCE/ProcessBuilder?filepath=/tmp;whoami
+ */
+@RequestMapping("/ProcessBuilder")
+public static String cmd(String filepath) {
+    // 提供一个命令字典
+    String[] cmdList = { "sh", "-c", "ls -l " + filepath };
+    StringBuilder sb = new StringBuilder();
+    String line;
+    // 利用指定的操作系统程序和参数构造一个进程生成器
+    ProcessBuilder pb = new ProcessBuilder(cmdList);
+    pb.redirectErrorStream(true);
+    // 使用此进程生成器的属性启动一个新进程
+    Process process = null;
+    try {
+        System.out.println("[Vul] 执行ProcessBuilder：" + filepath);
+        process = pb.start();
+        // 取得命令结果的输出流
+        InputStream fis = process.getInputStream();
+        // 用一个读输出流类去读
+        InputStreamReader isr = new InputStreamReader(fis);
+        // 用缓存器读行
+        BufferedReader br = new BufferedReader(isr);
+        //直到读完为止
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    return sb.toString();
+}
+
+

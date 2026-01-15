@@ -1,0 +1,36 @@
+漏洞类型:java/command-line-injection
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd : String
+代码行数: 71
+代码片段: String cmd)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd
+代码行: 77
+代码片段:             Process proc = Runtime.getRuntime().exec(cmd);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd : String
+代码行数: 71
+代码片段:     public static String cmd2(String cmd) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/RCE.java
+传播参数: cmd
+代码行数: 77
+代码片段:             Process proc = Runtime.getRuntime().exec(cmd);
+
+
+

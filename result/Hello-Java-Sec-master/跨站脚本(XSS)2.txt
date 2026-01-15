@@ -1,0 +1,36 @@
+漏洞类型:java/xss
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/GetIP.java
+传播参数: getHeader(...) : String
+代码行数: 34
+代码片段: request.getHeader("X-Real-IP");
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/GetIP.java
+传播参数: ip2
+代码行: 40
+代码片段:             return ip2;
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/GetIP.java
+传播参数: getHeader(...) : String
+代码行数: 34
+代码片段:         String ip2 = request.getHeader("X-Real-IP");
+
+
+
+相关文件: src/main/java/com/best/hello/controller/GetIP.java
+传播参数: ip2
+代码行数: 40
+代码片段:             return ip2;
+
+
+

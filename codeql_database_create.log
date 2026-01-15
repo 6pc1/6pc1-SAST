@@ -1,0 +1,6 @@
+Initializing database at /Users/6pc1/Desktop/江南大学/毕设/Easy-SAST-master/ql-databases/Hello-Java-Sec-master.
+Running build command: [mvn, clean, install, -Dmaven.test.skip=true, --file, pom.xml]
+Running command in /Users/6pc1/Desktop/江南大学/毕设/Easy-SAST-master/project/Hello-Java-Sec-master: [mvn, clean, install, -Dmaven.test.skip=true, --file, pom.xml]
+[2025-12-22 21:53:50] [build-stderr] Runner failed to start 'mvn': No such file or directory
+[2025-12-22 21:53:50] [ERROR] Spawned process exited abnormally (code 1; tried to run: [/Users/6pc1/My_study/CodeQL/codeql-cli/tools/osx64/preload_tracer, mvn, clean, install, -Dmaven.test.skip=true, --file, pom.xml])
+A fatal error occurred: Exit status 1 from command: [mvn, clean, install, -Dmaven.test.skip=true, --file, pom.xml]

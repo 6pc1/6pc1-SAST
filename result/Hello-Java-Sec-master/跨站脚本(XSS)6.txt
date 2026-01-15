@@ -1,0 +1,92 @@
+漏洞类型:java/xss
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: getInputStream(...) : InputStream
+代码行数: 42
+代码片段: conn.getInputStream())
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: URLConnection(...)
+代码行: 21
+代码片段:         return Http.URLConnection(url);
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: getInputStream(...) : InputStream
+代码行数: 42
+代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new InputStreamReader(...) : InputStreamReader
+代码行数: 42
+代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new BufferedReader(...) : BufferedReader
+代码行数: 42
+代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: reader : BufferedReader
+代码行数: 47
+代码片段:             while ((content = reader.readLine()) != null) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: readLine(...) : String
+代码行数: 47
+代码片段:             while ((content = reader.readLine()) != null) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: content : String
+代码行数: 48
+代码片段:                 html.append(content);
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: html [post update] : StringBuffer
+代码行数: 48
+代码片段:                 html.append(content);
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: html : StringBuffer
+代码行数: 51
+代码片段:             return html.toString();
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: toString(...) : String
+代码行数: 51
+代码片段:             return html.toString();
+
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: URLConnection(...)
+代码行数: 21
+代码片段:         return Http.URLConnection(url);
+
+
+

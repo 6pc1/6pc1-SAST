@@ -1,0 +1,172 @@
+漏洞类型:java/xxe
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+污点代码片段:     public String DocumentBuilder(@RequestBody String content) {
+完整代码: /**
+ * @vul DocumentBuilder类 有回显
+ * @poc http://127.0.0.1:8888/XXE/DocumentBuilder
+ * payload: <?xml version="1.0" encoding="utf-8"?><!DOCTYPE test [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><person><name>&xxe;</name></person>
+ */
+@RequestMapping(value = "/DocumentBuilder")
+public String DocumentBuilder(@RequestBody String content) {
+    try {
+        // DocumentBuilderFactory是用于创建DOM模式的解析器对象,newInstance方法会根据本地平台默认安装的解析器，自动创建一个工厂的对象并返回。
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        StringReader sr = new StringReader(content);
+        InputSource is = new InputSource(sr);
+        Document document = builder.parse(is);
+        // 获取<person>标签名
+        NodeList nodeList = document.getElementsByTagName("person");
+        Element element = (Element) nodeList.item(0);
+        return String.format("姓名: %s", element.getElementsByTagName("name").item(0).getFirstChild().getNodeValue());
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+污点代码片段:             StringReader sr = new StringReader(content);
+完整代码: /**
+ * @vul DocumentBuilder类 有回显
+ * @poc http://127.0.0.1:8888/XXE/DocumentBuilder
+ * payload: <?xml version="1.0" encoding="utf-8"?><!DOCTYPE test [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><person><name>&xxe;</name></person>
+ */
+@RequestMapping(value = "/DocumentBuilder")
+public String DocumentBuilder(@RequestBody String content) {
+    try {
+        // DocumentBuilderFactory是用于创建DOM模式的解析器对象,newInstance方法会根据本地平台默认安装的解析器，自动创建一个工厂的对象并返回。
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        StringReader sr = new StringReader(content);
+        InputSource is = new InputSource(sr);
+        Document document = builder.parse(is);
+        // 获取<person>标签名
+        NodeList nodeList = document.getElementsByTagName("person");
+        Element element = (Element) nodeList.item(0);
+        return String.format("姓名: %s", element.getElementsByTagName("name").item(0).getFirstChild().getNodeValue());
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...) : StringReader
+污点代码片段:             StringReader sr = new StringReader(content);
+完整代码: /**
+ * @vul DocumentBuilder类 有回显
+ * @poc http://127.0.0.1:8888/XXE/DocumentBuilder
+ * payload: <?xml version="1.0" encoding="utf-8"?><!DOCTYPE test [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><person><name>&xxe;</name></person>
+ */
+@RequestMapping(value = "/DocumentBuilder")
+public String DocumentBuilder(@RequestBody String content) {
+    try {
+        // DocumentBuilderFactory是用于创建DOM模式的解析器对象,newInstance方法会根据本地平台默认安装的解析器，自动创建一个工厂的对象并返回。
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        StringReader sr = new StringReader(content);
+        InputSource is = new InputSource(sr);
+        Document document = builder.parse(is);
+        // 获取<person>标签名
+        NodeList nodeList = document.getElementsByTagName("person");
+        Element element = (Element) nodeList.item(0);
+        return String.format("姓名: %s", element.getElementsByTagName("name").item(0).getFirstChild().getNodeValue());
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: sr : StringReader
+污点代码片段:             InputSource is = new InputSource(sr);
+完整代码: /**
+ * @vul DocumentBuilder类 有回显
+ * @poc http://127.0.0.1:8888/XXE/DocumentBuilder
+ * payload: <?xml version="1.0" encoding="utf-8"?><!DOCTYPE test [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><person><name>&xxe;</name></person>
+ */
+@RequestMapping(value = "/DocumentBuilder")
+public String DocumentBuilder(@RequestBody String content) {
+    try {
+        // DocumentBuilderFactory是用于创建DOM模式的解析器对象,newInstance方法会根据本地平台默认安装的解析器，自动创建一个工厂的对象并返回。
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        StringReader sr = new StringReader(content);
+        InputSource is = new InputSource(sr);
+        Document document = builder.parse(is);
+        // 获取<person>标签名
+        NodeList nodeList = document.getElementsByTagName("person");
+        Element element = (Element) nodeList.item(0);
+        return String.format("姓名: %s", element.getElementsByTagName("name").item(0).getFirstChild().getNodeValue());
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new InputSource(...) : InputSource
+污点代码片段:             InputSource is = new InputSource(sr);
+完整代码: /**
+ * @vul DocumentBuilder类 有回显
+ * @poc http://127.0.0.1:8888/XXE/DocumentBuilder
+ * payload: <?xml version="1.0" encoding="utf-8"?><!DOCTYPE test [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><person><name>&xxe;</name></person>
+ */
+@RequestMapping(value = "/DocumentBuilder")
+public String DocumentBuilder(@RequestBody String content) {
+    try {
+        // DocumentBuilderFactory是用于创建DOM模式的解析器对象,newInstance方法会根据本地平台默认安装的解析器，自动创建一个工厂的对象并返回。
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        StringReader sr = new StringReader(content);
+        InputSource is = new InputSource(sr);
+        Document document = builder.parse(is);
+        // 获取<person>标签名
+        NodeList nodeList = document.getElementsByTagName("person");
+        Element element = (Element) nodeList.item(0);
+        return String.format("姓名: %s", element.getElementsByTagName("name").item(0).getFirstChild().getNodeValue());
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: is
+污点代码片段:             Document document = builder.parse(is);
+完整代码: /**
+ * @vul DocumentBuilder类 有回显
+ * @poc http://127.0.0.1:8888/XXE/DocumentBuilder
+ * payload: <?xml version="1.0" encoding="utf-8"?><!DOCTYPE test [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><person><name>&xxe;</name></person>
+ */
+@RequestMapping(value = "/DocumentBuilder")
+public String DocumentBuilder(@RequestBody String content) {
+    try {
+        // DocumentBuilderFactory是用于创建DOM模式的解析器对象,newInstance方法会根据本地平台默认安装的解析器，自动创建一个工厂的对象并返回。
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        // dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        StringReader sr = new StringReader(content);
+        InputSource is = new InputSource(sr);
+        Document document = builder.parse(is);
+        // 获取<person>标签名
+        NodeList nodeList = document.getElementsByTagName("person");
+        Element element = (Element) nodeList.item(0);
+        return String.format("姓名: %s", element.getElementsByTagName("name").item(0).getFirstChild().getNodeValue());
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+

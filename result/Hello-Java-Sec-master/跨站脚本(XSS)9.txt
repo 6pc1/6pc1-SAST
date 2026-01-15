@@ -1,0 +1,36 @@
+漏洞类型:java/xss
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/Traversal.java
+传播参数: filename : String
+代码行数: 25
+代码片段: String filename,
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/Traversal.java
+传播参数: ... + ...
+代码行: 48
+代码片段:             return "下载文件成功：" + filePath;
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/Traversal.java
+传播参数: filename : String
+代码行数: 25
+代码片段:     public String download(String filename, HttpServletRequest request, HttpServletResponse response) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Traversal.java
+传播参数: ... + ...
+代码行数: 48
+代码片段:             return "下载文件成功：" + filePath;
+
+
+

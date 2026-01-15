@@ -1,0 +1,229 @@
+漏洞类型:java/xss
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+污点代码片段:     public static String safe2(String content) {
+完整代码: /**
+ * @safe 方案二、自己做一个XssFilter, 基于转义的方式
+ */
+@GetMapping("/filter")
+public static String safe2(String content) {
+    return Security.filterXss(content);
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: content : String
+污点代码片段:         return Security.filterXss(content);
+完整代码: /**
+ * @safe 方案二、自己做一个XssFilter, 基于转义的方式
+ */
+@GetMapping("/filter")
+public static String safe2(String content) {
+    return Security.filterXss(content);
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:     public static String filterXss(String content) {
+完整代码:     public static String filterXss(String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         content = StringUtils.replace(content, "&", "&amp;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+污点代码片段:         content = StringUtils.replace(content, "&", "&amp;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         content = StringUtils.replace(content, "<", "&lt;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+污点代码片段:         content = StringUtils.replace(content, "<", "&lt;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         content = StringUtils.replace(content, ">", "&gt;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+污点代码片段:         content = StringUtils.replace(content, ">", "&gt;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         content = StringUtils.replace(content, "\"", "&quot;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+污点代码片段:         content = StringUtils.replace(content, "\"", "&quot;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         content = StringUtils.replace(content, "'", "&#x27;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+污点代码片段:         content = StringUtils.replace(content, "'", "&#x27;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         content = StringUtils.replace(content, "/", "&#x2F;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: replace(...) : String
+污点代码片段:         content = StringUtils.replace(content, "/", "&#x2F;");
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Security.java
+传播参数: content : String
+污点代码片段:         return content;
+完整代码: public static String filterXss(String content) {
+    content = StringUtils.replace(content, "&", "&amp;");
+    content = StringUtils.replace(content, "<", "&lt;");
+    content = StringUtils.replace(content, ">", "&gt;");
+    content = StringUtils.replace(content, "\"", "&quot;");
+    content = StringUtils.replace(content, "'", "&#x27;");
+    content = StringUtils.replace(content, "/", "&#x2F;");
+    return content;
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XSS.java
+传播参数: filterXss(...)
+污点代码片段:         return Security.filterXss(content);
+完整代码: /**
+ * @safe 方案二、自己做一个XssFilter, 基于转义的方式
+ */
+@GetMapping("/filter")
+public static String safe2(String content) {
+    return Security.filterXss(content);
+}
+
+

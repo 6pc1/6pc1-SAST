@@ -1,0 +1,36 @@
+漏洞类型:java/xss
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/Redirect.java
+传播参数: url : String
+代码行数: 26
+代码片段: String url)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/Redirect.java
+传播参数: ... + ...
+代码行: 28
+代码片段:             return "安全域名：" + url;
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/Redirect.java
+传播参数: url : String
+代码行数: 26
+代码片段:     public String safe(String url) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/Redirect.java
+传播参数: ... + ...
+代码行数: 28
+代码片段:             return "安全域名：" + url;
+
+
+

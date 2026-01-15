@@ -1,0 +1,72 @@
+漏洞类型:java/sql-injection
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/SQLI.java
+传播参数: id : String
+污点代码片段:     public String jdbcVul(String id) {
+完整代码: /**
+ * @vul JDBC模式下，采用拼接的SQL语句
+ * @poc http://127.0.0.1:8888/SQLI/jdbc?id=1' and updatexml(1,concat(0x7e,(SELECT user()),0x7e),1)--%20+
+ */
+@RequestMapping("/jdbc")
+public String jdbcVul(String id) {
+    StringBuilder result = new StringBuilder();
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection conn = DriverManager.getConnection(db_url, db_user, db_pass);
+        Statement stmt = conn.createStatement();
+        String sql = "select * from users where id = '" + id + "'";
+        System.out.println("[vul] 执行SQL语句：" + sql);
+        ResultSet rs = stmt.executeQuery(sql);
+        // 获取查询结果
+        while (rs.next()) {
+            String res_name = rs.getString("user");
+            String res_pass = rs.getString("pass");
+            String info = String.format("查询结果 %s: %s", res_name, res_pass);
+            result.append(info);
+        }
+        rs.close();
+        conn.close();
+    } catch (Exception e) {
+        // 输出错误，用于报错注入。。。
+        return e.toString();
+    }
+    return result.toString();
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/SQLI.java
+传播参数: sql
+污点代码片段:             ResultSet rs = stmt.executeQuery(sql);
+完整代码: /**
+ * @vul JDBC模式下，采用拼接的SQL语句
+ * @poc http://127.0.0.1:8888/SQLI/jdbc?id=1' and updatexml(1,concat(0x7e,(SELECT user()),0x7e),1)--%20+
+ */
+@RequestMapping("/jdbc")
+public String jdbcVul(String id) {
+    StringBuilder result = new StringBuilder();
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection conn = DriverManager.getConnection(db_url, db_user, db_pass);
+        Statement stmt = conn.createStatement();
+        String sql = "select * from users where id = '" + id + "'";
+        System.out.println("[vul] 执行SQL语句：" + sql);
+        ResultSet rs = stmt.executeQuery(sql);
+        // 获取查询结果
+        while (rs.next()) {
+            String res_name = rs.getString("user");
+            String res_pass = rs.getString("pass");
+            String info = String.format("查询结果 %s: %s", res_name, res_pass);
+            result.append(info);
+        }
+        rs.close();
+        conn.close();
+    } catch (Exception e) {
+        // 输出错误，用于报错注入。。。
+        return e.toString();
+    }
+    return result.toString();
+}
+
+

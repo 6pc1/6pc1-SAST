@@ -1,0 +1,84 @@
+漏洞类型:java/xxe
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+污点代码片段:     public String SAXReader(@RequestBody String content) {
+完整代码: /**
+ * @vul SAXReader
+ */
+@RequestMapping(value = "/SAXReader")
+public String SAXReader(@RequestBody String content) {
+    try {
+        SAXReader sax = new SAXReader();
+        // 修复：禁用外部实体
+        // sax.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        sax.read(new InputSource(new StringReader(content)));
+        return "SAXReader XXE";
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+污点代码片段:             sax.read(new InputSource(new StringReader(content)));
+完整代码: /**
+ * @vul SAXReader
+ */
+@RequestMapping(value = "/SAXReader")
+public String SAXReader(@RequestBody String content) {
+    try {
+        SAXReader sax = new SAXReader();
+        // 修复：禁用外部实体
+        // sax.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        sax.read(new InputSource(new StringReader(content)));
+        return "SAXReader XXE";
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...) : StringReader
+污点代码片段:             sax.read(new InputSource(new StringReader(content)));
+完整代码: /**
+ * @vul SAXReader
+ */
+@RequestMapping(value = "/SAXReader")
+public String SAXReader(@RequestBody String content) {
+    try {
+        SAXReader sax = new SAXReader();
+        // 修复：禁用外部实体
+        // sax.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        sax.read(new InputSource(new StringReader(content)));
+        return "SAXReader XXE";
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new InputSource(...)
+污点代码片段:             sax.read(new InputSource(new StringReader(content)));
+完整代码: /**
+ * @vul SAXReader
+ */
+@RequestMapping(value = "/SAXReader")
+public String SAXReader(@RequestBody String content) {
+    try {
+        SAXReader sax = new SAXReader();
+        // 修复：禁用外部实体
+        // sax.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        sax.read(new InputSource(new StringReader(content)));
+        return "SAXReader XXE";
+    } catch (Exception e) {
+        return e.toString();
+    }
+}
+
+

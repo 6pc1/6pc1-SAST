@@ -1,0 +1,43 @@
+漏洞类型:java/spel-expression-injection
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/SpEL.java
+传播参数: ex : String
+代码行数: 29
+代码片段: String ex)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/SpEL.java
+传播参数: parseExpression(...)
+代码行: 37
+代码片段:         String result = parser.parseExpression(ex).getValue(evaluationContext).toString();
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/SpEL.java
+传播参数: ex : String
+代码行数: 29
+代码片段:     public String spelVul(String ex) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/SpEL.java
+传播参数: ex : String
+代码行数: 37
+代码片段:         String result = parser.parseExpression(ex).getValue(evaluationContext).toString();
+
+
+
+相关文件: src/main/java/com/best/hello/controller/SpEL.java
+传播参数: parseExpression(...)
+代码行数: 37
+代码片段:         String result = parser.parseExpression(ex).getValue(evaluationContext).toString();
+
+
+

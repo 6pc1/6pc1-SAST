@@ -1,0 +1,43 @@
+漏洞类型:java/xxe
+
+代码起点:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 136
+代码片段: @RequestBody String content)
+
+
+
+代码终点:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...)
+代码行: 150
+代码片段:             XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+
+
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 136
+代码片段:     public String Unmarshaller(@RequestBody String content) {
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: content : String
+代码行数: 150
+代码片段:             XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+
+
+
+相关文件: src/main/java/com/best/hello/controller/XXE/XXE.java
+传播参数: new StringReader(...)
+代码行数: 150
+代码片段:             XMLStreamReader xsr = xif.createXMLStreamReader(new StringReader(content));
+
+
+

@@ -1,0 +1,220 @@
+漏洞类型:java/ssrf
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+污点代码片段:     public String URLConnection(String url) {
+完整代码: /**
+ * @poc http://127.0.0.1:8888/SSRF/URLConnection?url=http://www.baidu.com
+ * @poc http://127.0.0.1:8888/SSRF/URLConnection?url=file:///etc/passwd
+ */
+@GetMapping("/URLConnection")
+public String URLConnection(String url) {
+    System.out.println("[Vul] 执行SSRF：" + url);
+    return Http.URLConnection(url);
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+污点代码片段:         return Http.URLConnection(url);
+完整代码: /**
+ * @poc http://127.0.0.1:8888/SSRF/URLConnection?url=http://www.baidu.com
+ * @poc http://127.0.0.1:8888/SSRF/URLConnection?url=file:///etc/passwd
+ */
+@GetMapping("/URLConnection")
+public String URLConnection(String url) {
+    System.out.println("[Vul] 执行SSRF：" + url);
+    return Http.URLConnection(url);
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: url : String
+污点代码片段:     public static String URLConnection(String url) {
+完整代码:     public static String URLConnection(String url) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: url : String
+污点代码片段:             URL u = new URL(url);
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new URL(...) : URL
+污点代码片段:             URL u = new URL(url);
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: u
+污点代码片段:             URLConnection conn = u.openConnection();
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+污点代码片段:     public String URLConnectionSafe(String url) {
+完整代码: /**
+ * @poc bypass 短链接：http://127.0.0.1:8888/SSRF/HTTPURLConnection/safe?url=http://surl-8.cn/0
+ */
+@GetMapping("/URLConnection/safe")
+public String URLConnectionSafe(String url) {
+    if (!Security.isHttp(url)) {
+        return "不允许非http/https协议!!!";
+    } else if (Security.isIntranet(url)) {
+        return "不允许访问内网!!!";
+    } else {
+        return Http.URLConnection(url);
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: url : String
+污点代码片段:             return Http.URLConnection(url);
+完整代码: /**
+ * @poc bypass 短链接：http://127.0.0.1:8888/SSRF/HTTPURLConnection/safe?url=http://surl-8.cn/0
+ */
+@GetMapping("/URLConnection/safe")
+public String URLConnectionSafe(String url) {
+    if (!Security.isHttp(url)) {
+        return "不允许非http/https协议!!!";
+    } else if (Security.isIntranet(url)) {
+        return "不允许访问内网!!!";
+    } else {
+        return Http.URLConnection(url);
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: url : String
+污点代码片段:     public static String URLConnection(String url) {
+完整代码:     public static String URLConnection(String url) {
+
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: url : String
+污点代码片段:             URL u = new URL(url);
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new URL(...) : URL
+污点代码片段:             URL u = new URL(url);
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: u
+污点代码片段:             URLConnection conn = u.openConnection();
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+

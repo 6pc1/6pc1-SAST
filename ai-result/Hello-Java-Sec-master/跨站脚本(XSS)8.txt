@@ -1,0 +1,256 @@
+漏洞类型:java/xss
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: getInputStream(...) : InputStream
+污点代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new InputStreamReader(...) : InputStreamReader
+污点代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new BufferedReader(...) : BufferedReader
+污点代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: reader : BufferedReader
+污点代码片段:             while ((content = reader.readLine()) != null) {
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: readLine(...) : String
+污点代码片段:             while ((content = reader.readLine()) != null) {
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: content : String
+污点代码片段:                 html.append(content);
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: html [post update] : StringBuilder
+污点代码片段:                 html.append(content);
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: html : StringBuilder
+污点代码片段:             return html.toString();
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: toString(...) : String
+污点代码片段:             return html.toString();
+完整代码: // HTTPURLConnection类
+// 是继承了URLConnection
+public static String HTTPURLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) u.openConnection();
+        // 不允许重定向
+        conn.setInstanceFollowRedirects(false);
+        conn.connect();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuilder html = new StringBuilder();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: HTTPURLConnection(...)
+污点代码片段:             return Http.HTTPURLConnection(url);
+完整代码: /**
+ * @safe 不允许重定向
+ */
+@GetMapping("/HTTPURLConnection/safe")
+public String HTTPURLConnection(String url) {
+    if (!Security.isHttp(url)) {
+        return "不允许非http/https协议!!!";
+    } else if (Security.isIntranet(url)) {
+        return "不允许访问内网!!!";
+    } else {
+        return Http.HTTPURLConnection(url);
+    }
+}
+
+

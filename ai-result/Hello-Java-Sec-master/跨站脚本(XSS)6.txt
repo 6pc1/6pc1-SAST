@@ -1,0 +1,225 @@
+漏洞类型:java/xss
+
+完整链路:
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: getInputStream(...) : InputStream
+污点代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new InputStreamReader(...) : InputStreamReader
+污点代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: new BufferedReader(...) : BufferedReader
+污点代码片段:             BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: reader : BufferedReader
+污点代码片段:             while ((content = reader.readLine()) != null) {
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: readLine(...) : String
+污点代码片段:             while ((content = reader.readLine()) != null) {
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: content : String
+污点代码片段:                 html.append(content);
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: html [post update] : StringBuffer
+污点代码片段:                 html.append(content);
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: html : StringBuffer
+污点代码片段:             return html.toString();
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/util/Http.java
+传播参数: toString(...) : String
+污点代码片段:             return html.toString();
+完整代码: // URLConnection类
+public static String URLConnection(String url) {
+    try {
+        URL u = new URL(url);
+        URLConnection conn = u.openConnection();
+        // 通过getInputStream() 读取 URL 所引用的资源数据
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String content;
+        StringBuffer html = new StringBuffer();
+        while ((content = reader.readLine()) != null) {
+            html.append(content);
+        }
+        reader.close();
+        return html.toString();
+    } catch (Exception e) {
+        return e.getMessage();
+    }
+}
+
+
+相关文件: src/main/java/com/best/hello/controller/SSRF.java
+传播参数: URLConnection(...)
+污点代码片段:         return Http.URLConnection(url);
+完整代码: /**
+ * @poc http://127.0.0.1:8888/SSRF/URLConnection?url=http://www.baidu.com
+ * @poc http://127.0.0.1:8888/SSRF/URLConnection?url=file:///etc/passwd
+ */
+@GetMapping("/URLConnection")
+public String URLConnection(String url) {
+    System.out.println("[Vul] 执行SSRF：" + url);
+    return Http.URLConnection(url);
+}
+
+

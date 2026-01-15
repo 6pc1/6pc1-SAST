@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}漏洞扫描 - Easy-SAST{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-search"></i> 漏洞扫描</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-gear"></i> 扫描配置</h5>
+            </div>
+            <div class="card-body">
+                <form id="scanForm">
+                    <div class="mb-3">
+                        <label for="projectName" class="form-label">项目名称 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="projectName" required 
+                               placeholder="例如: my-project">
+                        <small class="form-text text-muted">用于标识扫描项目的唯一名称</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">扫描方式 <span class="text-danger">*</span></label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="scanType" id="scanTypeGit" value="git" checked>
+                                <label class="form-check-label" for="scanTypeGit">
+                                    <i class="bi bi-git"></i> Git 仓库
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="scanType" id="scanTypeUpload" value="upload">
+                                <label class="form-check-label" for="scanTypeUpload">
+                                    <i class="bi bi-upload"></i> 上传文件
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3" id="gitConfig">
+                        <label for="gitUrl" class="form-label">Git 仓库地址 <span class="text-danger">*</span></label>
+                        <input type="url" class="form-control" id="gitUrl" 
+                               placeholder="https://github.com/user/repo.git">
+                        <small class="form-text text-muted">支持 HTTPS 和 SSH 协议的 Git 仓库</small>
+                    </div>
+
+                    <div class="mb-3" id="uploadConfig" style="display: none;">
+                        <label for="uploadFile" class="form-label">项目压缩包 <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="uploadFile" accept=".zip,.tar,.gz">
+                        <small class="form-text text-muted">支持 ZIP、TAR、GZ 格式的压缩包（最大 500MB）</small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" id="scanBtn">
+                            <i class="bi bi-play-circle"></i> 开始扫描
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4" id="scanStatusCard" style="display: none;">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> 扫描状态</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>项目名称：</strong><span id="statusProjectName"></span>
+                </div>
+                <div class="mb-3">
+                    <strong>状态：</strong>
+                    <span class="badge bg-primary" id="statusBadge">运行中</span>
+                </div>
+                <div class="mb-3">
+                    <strong>进度：</strong>
+                    <div class="progress mt-2">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" style="width: 100%" id="progressBar"></div>
+                    </div>
+                    <small class="text-muted" id="progressText">初始化中...</small>
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="/vulnerabilities" class="btn btn-success" id="viewResultsBtn" style="display: none;">
+                        <i class="bi bi-list-ul"></i> 查看扫描结果
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}
+
